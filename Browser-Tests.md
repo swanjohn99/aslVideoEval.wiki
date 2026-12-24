@@ -1,510 +1,1099 @@
-# Browser Testing Guide
+## 5. Local Browser Test Suites
 
-## 1. Overview
+The local browser test suites use an isolated test environment.
 
-ClipResponse provides a centralized browser test runner for functional, regression, accessibility, media, offline recovery and user-interface testing.
+Each suite description contains the following information:
 
-There are 18 registered test suites: 16 local, one staging and one prototype.
+- Purpose: Why the suite exists.
+- Test procedure: The operations that the suite exercises.
+- Coverage: The application behavior that the suite targets.
+- Limitations: The behavior that a successful test does not necessarily prove.
+- Command: The command to run the suite.
+- Source files: The files that contain the tests.
 
-| Target | Purpose |
-|---|---|
-| `local` | Isolated local application testing |
-| `staging` | Deployed staging environment smoke testing |
-| `prototype` | Deployed prototype environment smoke testing |
+All commands in this section use the following options:
 
-Local testing is the default environment.
+- `--headed`: Show the browser.
+- `--slow-mo 500`: Add a 500 ms delay to supported browser operations.
+- `--verbose`: Show test progress in the terminal.
 
-## 2. Initial Setup
+If a test exceeds its timeout, repeat the test with `--slow-mo 0`.
 
-Node.js 22 or later is required.
-
-From the repository root:
-
-```bash
-npm ci
-npx playwright install chromium
-```
-
-## 3. Browser Test Options
-
-| Option | Description |
-|---|---|
-| `--headed` | Display the browser during testing |
-| `--head` | Alias for `--headed` |
-| `--headless` | Run without displaying the browser |
-| `--slow-mo 500` | Slow browser operations by 500 milliseconds |
-| `--verbose` | Display detailed test execution progress |
-| `--debug` | Enable Playwright Inspector |
-| `--list` | List available test suites without executing them |
-| `--suite` | Select one or more test suites |
-| `--target` | Select local, staging or prototype |
-
-The headed, slow-motion and verbose options are independent of one another.
-
-**Note:** The correct slow-motion option is `--slow-mo`, not `--slowmo`.
-
-## 4. Common Commands
-
-### List all local browser test suites
-
-```bash
-npm run test:browser -- --list
-```
-
-### Run all local browser tests
-
-```bash
-npm run test:browser
-```
-
-### Run all local browser tests with visible browser
-
-```bash
-npm run test:browser -- --headed --slow-mo 500 --verbose --continue-on-failure
-```
-
-### Run multiple selected suites
-
-```bash
-npm run test:browser -- --suite classroom,sync,media --headed --slow-mo 500 --verbose
-```
-
-### Run headless with detailed terminal output
-
-```bash
-npm run test:browser -- --headless --verbose
-```
-
-### Run with Playwright Inspector
-
-```bash
-npm run test:browser -- --suite classroom --debug --verbose
-```
-
----
-
-## 5. Complete List of Local Browser Test Suites
-
-All commands below enable a visible browser, slow-motion execution and verbose terminal reporting.
+Some suites contain tests that do not open a browser.
 
 ### 5.1 Classroom
 
-Tests classroom lifecycle and functional Studio workflows, including student submissions, teacher evaluations, feedback publication and session isolation.
+**Suite:** `classroom`
+
+#### Purpose
+
+Test the classroom lifecycle from student submission to teacher evaluation.
+
+#### Test procedure
+
+The suite exercises two principal workflows:
+
+**Classroom lifecycle**
+
+- Use teacher and student sessions.
+- Create or prepare classroom content.
+- Submit student work.
+- Keep the submission private.
+- Evaluate the submission.
+- Publish teacher feedback.
+- Open new sessions to check persistent application state.
+
+**Functional Studio workflow**
+
+- Use the Studio interface.
+- Use actual Studio controls during evaluation.
+- Publish video evaluation feedback.
+- Check access from separate teacher and student sessions.
+
+#### Coverage
+
+- Student submission lifecycle.
+- Teacher evaluation workflow.
+- Feedback publication.
+- Submission privacy.
+- Teacher and student role separation.
+- Persistence across browser sessions.
+- Studio control behavior.
+
+#### Limitations
+
+A successful test does not prove that all assignment types work.
+
+It does not prove that all video formats work.
+
+The suite does not necessarily test recording from a physical camera.
+
+#### Command
 
 ```bash
 npm run test:browser -- --suite classroom --headed --slow-mo 500 --verbose
 ```
 
-**Test files:**
+#### Source files
 
 - `tests/classroom-lifecycle-browser.test.js`
 - `tests/classroom-functional-browser.test.js`
 
+---
+
 ### 5.2 Accessibility
 
-Runs automated axe-core accessibility checks against application interfaces.
+**Suite:** `accessibility`
+
+#### Purpose
+
+Identify accessibility violations in the application interface.
+
+#### Test procedure
+
+- Open application interfaces in a browser.
+- Run automated axe-core accessibility checks.
+- Examine the accessibility properties of the rendered interface.
+- Report violations that the configured accessibility rules detect.
+
+#### Coverage
+
+The suite targets accessibility problems such as:
+
+- Missing accessible names.
+- Incorrect accessibility attributes.
+- Invalid ARIA relationships.
+- Incorrect semantic markup.
+- Accessibility rule violations in the rendered interface.
+
+The configured axe-core rules determine the exact coverage.
+
+#### Limitations
+
+Automated accessibility tests cannot identify all accessibility problems.
+
+A successful test does not prove full WCAG compliance.
+
+Manual keyboard navigation and screen-reader tests remain necessary.
+
+#### Command
 
 ```bash
 npm run test:browser -- --suite accessibility --headed --slow-mo 500 --verbose
 ```
 
-**Test files:**
+#### Source files
 
 - `tests/quality-accessibility.test.js`
 
-Passing these tests does not establish complete WCAG compliance.
+---
 
 ### 5.3 Shared Instructional Libraries
 
-Tests shared instructional Library managers and picker interactions.
+**Suite:** `library-shared`
+
+#### Purpose
+
+Test the shared Library manager and Library picker interfaces.
+
+#### Test procedure
+
+- Open the shared instructional Library interface.
+- Use Library manager controls.
+- Open the Library picker.
+- Interact with Library items.
+- Exercise the shared Library components.
+
+#### Coverage
+
+- Shared Library manager behavior.
+- Library picker behavior.
+- Interaction with instructional content.
+- Consistent behavior of shared Library components.
+- Integration between the Library interface and its controls.
+
+#### Limitations
+
+The suite does not necessarily test every operation in every Library.
+
+Separate tests are necessary for Library-specific business rules.
+
+#### Command
 
 ```bash
 npm run test:browser -- --suite library-shared --headed --slow-mo 500 --verbose
 ```
 
-**Test files:**
+#### Source files
 
 - `tests/shared-library-browser.test.js`
 
+---
+
 ### 5.4 Teacher Response Library
 
-Tests browser interactions within the Teacher Response Library.
+**Suite:** `library-teaching`
+
+#### Purpose
+
+Test the Teacher Response Library interface.
+
+Teachers use this Library to manage reusable response content.
+
+#### Test procedure
+
+- Open the Teacher Response Library.
+- Use the Library controls.
+- Interact with response items.
+- Exercise the browser interface for reusable teacher responses.
+
+#### Coverage
+
+- Teacher Response Library interface behavior.
+- Interaction with reusable response items.
+- Library control behavior.
+- Integration between the Library interface and its underlying functions.
+
+#### Limitations
+
+A successful test does not prove that every response format works.
+
+It does not prove that every video upload or playback operation works.
+
+#### Command
 
 ```bash
 npm run test:browser -- --suite library-teaching --headed --slow-mo 500 --verbose
 ```
 
-**Test files:**
+#### Source files
 
 - `tests/teaching-library-browser.test.js`
 
+---
+
 ### 5.5 Studio Tab Ownership
 
-Tests Studio single-tab ownership and handoff coordination between browser tabs.
+**Suite:** `studio-tab`
+
+#### Purpose
+
+Prevent conflicts between multiple Studio browser tabs.
+
+#### Test procedure
+
+- Open Studio in multiple browser tabs.
+- Exercise the Studio tab ownership mechanism.
+- Exercise ownership handoff between tabs.
+- Check the coordination between Studio instances.
+
+#### Coverage
+
+- Single-tab Studio ownership.
+- Coordination between browser tabs.
+- Ownership handoff.
+- Prevention of conflicting Studio instances.
+
+#### Application rule
+
+The application must enforce the approved Studio ownership policy.
+
+The policy must prevent conflicting editable Studio instances.
+
+#### Limitations
+
+This suite targets Studio ownership.
+
+The Instructional Workspace suite tests Classes and Library ownership separately.
+
+#### Command
 
 ```bash
 npm run test:browser -- --suite studio-tab --headed --slow-mo 500 --verbose
 ```
 
-**Test files:**
+#### Source files
 
 - `tests/studio-tab-browser.test.js`
 
+---
+
 ### 5.6 Studio Lesson and Assignment Tabs
 
-Tests Studio Lesson and Assignment tabs and sidebar layout.
+**Suite:** `studio-tabs`
+
+#### Purpose
+
+Test navigation and layout within Studio.
+
+#### Test procedure
+
+- Open the Studio interface.
+- Interact with the Lessons tab.
+- Interact with the Assignments tab.
+- Exercise the associated navigation controls.
+- Examine the sidebar layout.
+
+#### Coverage
+
+- Lesson and Assignment tab behavior.
+- Studio navigation.
+- Sidebar layout.
+- Integration between navigation controls and Studio content.
+
+#### Limitations
+
+Navigation tests do not necessarily test content editing.
+
+Separate tests are necessary for submission, evaluation and publication.
+
+#### Command
 
 ```bash
 npm run test:browser -- --suite studio-tabs --headed --slow-mo 500 --verbose
 ```
 
-**Test files:**
+#### Source files
 
 - `tests/studio-tabs-browser.test.js`
 
+---
+
 ### 5.7 Instructional Workspace
 
-Tests multi-tab ownership of Classes and Library workspaces.
+**Suite:** `instructional-workspace`
+
+#### Purpose
+
+Test workspace ownership across multiple browser tabs.
+
+The application uses workspace ownership to prevent conflicting edits.
+
+#### Test procedure
+
+- Open Classes or Library workspaces.
+- Open additional browser tabs.
+- Exercise the workspace ownership mechanism.
+- Check the coordination between workspace instances.
+
+#### Coverage
+
+- Classes workspace ownership.
+- Library workspace ownership.
+- Coordination between browser tabs.
+- Prevention of conflicting workspace edits.
+
+#### Application rule
+
+The first eligible workspace instance can obtain editable ownership.
+
+Additional instances must follow the approved read-only policy.
+
+The application must prevent unauthorized changes from read-only instances.
+
+#### Limitations
+
+A browser test that checks disabled controls does not necessarily prove that the underlying mutation functions reject changes.
+
+Separate authorization tests must verify the underlying functions.
+
+#### Command
 
 ```bash
 npm run test:browser -- --suite instructional-workspace --headed --slow-mo 500 --verbose
 ```
 
-**Test files:**
+#### Source files
 
 - `tests/instructional-workspace-browser.test.js`
 
+---
+
 ### 5.8 Offline Recovery and Synchronization
 
-Tests offline IndexedDB recovery and synchronization retry behavior.
+**Suite:** `sync`
+
+#### Purpose
+
+Test recovery from interrupted network connections.
+
+ClipResponse uses local storage and background synchronization to preserve user work.
+
+#### Test procedure
+
+- Open the application in a browser.
+- Exercise offline application behavior.
+- Use IndexedDB-backed recovery mechanisms.
+- Exercise synchronization retry operations.
+- Check application recovery after a synchronization failure.
+
+#### Coverage
+
+- IndexedDB recovery.
+- Offline synchronization.
+- Synchronization retries.
+- Recovery from interrupted operations.
+- Preservation of local application state during tested failures.
+
+#### Failure risks
+
+Problems in this area can cause:
+
+- Loss of student work.
+- Loss of teacher changes.
+- Duplicate synchronization operations.
+- Inconsistent local and server data.
+- Changes that remain pending indefinitely.
+
+#### Limitations
+
+A successful test proves recovery only for the simulated failure conditions.
+
+It does not prove recovery from every network interruption.
+
+It does not prove recovery after the operating system deletes browser storage.
+
+#### Command
 
 ```bash
 npm run test:browser -- --suite sync --headed --slow-mo 500 --verbose
 ```
 
-**Test files:**
+#### Source files
 
 - `tests/functional-sync/browser/*.test.js`
 
+---
+
 ### 5.9 Media Lifecycle
 
-Tests synthetic media recording, decoding and cleanup.
+**Suite:** `media`
+
+#### Purpose
+
+Test the media lifecycle and media processing functions.
+
+#### Test procedure
+
+- Use synthetic media.
+- Exercise media recording functions.
+- Exercise media decoding functions.
+- Exercise media cleanup functions.
+- Check the media lifecycle under the conditions defined by the tests.
+
+#### Coverage
+
+- Synthetic media recording.
+- Media decoding.
+- Media lifecycle management.
+- Media resource cleanup.
+- Media processing behavior.
+
+#### Failure risks
+
+Problems in this area can cause:
+
+- Unplayable video.
+- Failed media processing.
+- Media resources that remain allocated.
+- Excessive memory consumption.
+- Incomplete media cleanup.
+
+#### Limitations
+
+Synthetic media does not reproduce all physical camera behavior.
+
+A successful test does not prove compatibility with every camera or microphone.
+
+It does not prove compatibility with every video codec.
+
+It does not necessarily test a complete video upload to Cloudflare R2.
+
+Physical camera recording and complete upload workflows require separate coverage.
+
+#### Command
 
 ```bash
 npm run test:browser -- --suite media --headed --slow-mo 500 --verbose
 ```
 
-**Test files:**
+#### Source files
 
 - `tests/media-functional/*.test.js`
 
-This suite uses synthetic media scenarios. It is not a substitute for manual testing with a physical webcam and microphone.
+---
 
 ### 5.10 Classes and Editors
 
-Tests Classes reload recovery, offline navigation and HTML editor safeguards.
+**Suite:** `classes-editors`
+
+#### Purpose
+
+Test Classes recovery and HTML editor safeguards.
+
+#### Test procedure
+
+**Classes recovery**
+
+- Open the Classes interface.
+- Exercise offline navigation.
+- Exercise browser reload operations.
+- Check the recovery behavior.
+
+**HTML editor**
+
+- Open the relevant editor interfaces.
+- Exercise HTML editor operations.
+- Check the editor safeguards.
+
+#### Coverage
+
+- Classes offline navigation.
+- Recovery after browser reload.
+- HTML editor behavior.
+- Editor safeguards.
+- Preservation of application state during tested recovery operations.
+
+#### Failure risks
+
+Problems in this area can cause:
+
+- Loss of unsaved workspace changes.
+- Incorrect content after a browser reload.
+- Invalid HTML editor content.
+- Inconsistent editor behavior.
+
+#### Limitations
+
+The suite does not necessarily test every rich-text editor feature.
+
+Separate tests are necessary for all attachment types and content formats.
+
+#### Command
 
 ```bash
 npm run test:browser -- --suite classes-editors --headed --slow-mo 500 --verbose
 ```
 
-**Test files:**
+#### Source files
 
 - `tests/classes-offline-navigation-browser.test.js`
 - `tests/classes-editor-html-browser.test.js`
 
+---
+
 ### 5.11 Module Journeys
 
-Tests cross-timezone student and teacher module journeys.
+**Suite:** `module-journeys`
+
+#### Purpose
+
+Test teacher and student module workflows across time zones.
+
+#### Test procedure
+
+- Use teacher and student browser sessions.
+- Exercise module workflows.
+- Use the time-zone conditions defined by the tests.
+- Check application behavior during the module journeys.
+
+#### Coverage
+
+- Teacher module workflows.
+- Student module workflows.
+- Cross-time-zone behavior.
+- Integration between application modules.
+
+#### Related business rules
+
+ClipResponse uses date and time rules for:
+
+- Class availability.
+- Unit availability.
+- Lesson availability.
+- Assignment availability.
+- Assignment due dates.
+- Grace periods.
+
+The individual test assertions determine which of these rules the suite verifies.
+
+#### Limitations
+
+The suite does not necessarily test every time zone.
+
+Separate tests are necessary for daylight-saving transitions and all scheduling boundary conditions.
+
+#### Command
 
 ```bash
 npm run test:browser -- --suite module-journeys --headed --slow-mo 500 --verbose
 ```
 
-**Test files:**
+#### Source files
 
 - `tests/module-journeys-browser.test.js`
 
+---
+
 ### 5.12 Prototype UI
 
-Tests prototype-specific interfaces, banners, offline login artifacts and sign-in workflows using an isolated local environment.
+**Suite:** `prototype-ui`
+
+#### Purpose
+
+Test prototype-specific interfaces and authentication workflows.
+
+This suite runs in an isolated local environment.
+
+It does not connect to the deployed prototype merely because its name contains `prototype`.
+
+#### Test procedure
+
+**Prototype banner**
+
+- Open the prototype interface.
+- Exercise prototype banner behavior.
+
+**Prototype login artifact**
+
+- Exercise the prototype login artifact.
+- Exercise the supported offline artifact behavior.
+
+**Prototype login journey**
+
+- Exercise the prototype sign-in workflow.
+- Check the browser behavior during the sign-in journey.
+
+#### Coverage
+
+- Prototype environment identification.
+- Prototype banner behavior.
+- Prototype login artifact behavior.
+- Offline artifact handling.
+- Prototype sign-in workflow.
+
+#### Limitations
+
+The suite does not prove that the deployed prototype is available.
+
+It does not prove that deployed temporary login URLs remain valid.
+
+Use the `prototype-roles` suite to test the deployed prototype.
+
+#### Command
 
 ```bash
 npm run test:browser -- --suite prototype-ui --headed --slow-mo 500 --verbose
 ```
 
-**Test files:**
+#### Source files
 
 - `tests/prototype-banner-browser.test.js`
 - `tests/prototype-login-artifact-browser.test.js`
 - `tests/prototype-login-journey-browser.test.js`
 
-This is different from testing the deployed prototype environment.
+---
 
 ### 5.13 Workers and Attachments
 
-Tests media fingerprint consistency, image optimization, attachment integration and attachment failure policies.
+**Suite:** `workers-attachments`
+
+#### Purpose
+
+Test media fingerprints, image processing and attachment handling.
+
+#### Test procedure
+
+**Media fingerprint**
+
+- Exercise media fingerprint generation.
+- Compare fingerprint behavior across the supported runtime implementations.
+
+**Image optimization**
+
+- Exercise the image optimization worker.
+- Check the image processing behavior.
+
+**Attachment integration**
+
+- Exercise image attachment integration.
+- Check the interaction between attachment processing and the application.
+
+**Attachment failure policy**
+
+- Exercise attachment failure conditions.
+- Check the behavior defined by the attachment failure policy.
+
+#### Coverage
+
+- Media fingerprint consistency.
+- Image optimization.
+- Image attachment integration.
+- Attachment failure handling.
+- Worker integration.
+
+#### Failure risks
+
+Problems in this area can cause:
+
+- Incorrect media identification.
+- Duplicate media storage.
+- Failed image processing.
+- Invalid attachments.
+- Incorrect attachment failure handling.
+
+#### Limitations
+
+Some tests in this suite can run without a visible browser.
+
+The suite does not necessarily test every image format or attachment size.
+
+A successful fingerprint test does not prove that the complete media deduplication lifecycle works.
+
+#### Command
 
 ```bash
 npm run test:browser -- --suite workers-attachments --headed --slow-mo 500 --verbose
 ```
 
-**Test files:**
+#### Source files
 
 - `tests/media-fingerprint-runtime.test.js`
 - `tests/image-optimization-worker.test.js`
 - `tests/image-attachment-integration.test.js`
 - `tests/attachment-failure-policy.test.js`
 
+---
+
 ### 5.14 Caption Layout
 
-Tests caption wrapping and layout boundaries across different viewport sizes.
+**Suite:** `captions`
+
+#### Purpose
+
+Test caption layout across different viewport sizes.
+
+#### Test procedure
+
+- Open the caption layout test environment.
+- Use different viewport sizes.
+- Exercise caption text wrapping.
+- Examine caption layout boundaries.
+
+#### Coverage
+
+- Caption text wrapping.
+- Caption layout boundaries.
+- Caption behavior at the tested viewport sizes.
+- Responsive caption layout.
+
+#### Failure risks
+
+Problems in this area can cause:
+
+- Caption text outside its container.
+- Incorrect text wrapping.
+- Caption text that is difficult to read.
+
+#### Limitations
+
+The suite tests caption layout.
+
+It does not test speech recognition accuracy.
+
+It does not test translation accuracy.
+
+It does not necessarily test caption synchronization with audio.
+
+#### Command
 
 ```bash
 npm run test:browser -- --suite captions --headed --slow-mo 500 --verbose
 ```
 
-**Test script:**
+#### Source files
 
 - `scripts/test-caption-layout.cjs`
 
+---
+
 ### 5.15 Slide Recorder End-to-End
 
-Runs the Slide Recorder Playwright end-to-end test suite.
+**Suite:** `recorder-e2e`
 
-```bash
-npm run test:browser -- --suite recorder-e2e --headed --slow-mo 500 --verbose
-```
+#### Purpose
 
-**Underlying command:**
+Test the Slide Recorder application through its Playwright end-to-end suite.
 
-```bash
-npm run test:e2e --prefix slide-recorder
-```
+#### Test procedure
 
-If Slide Recorder dependencies are missing:
+- Start the Slide Recorder test environment.
+- Execute the registered Playwright end-to-end tests.
+- Exercise the Slide Recorder workflows defined by those tests.
+- Check the expected results.
+
+#### Coverage
+
+- Slide Recorder end-to-end workflows.
+- Integration between the tested Slide Recorder components.
+- Browser behavior during the tested recording workflows.
+
+#### Limitations
+
+The Slide Recorder maintains a separate test configuration.
+
+Its configuration determines the exact test coverage.
+
+A successful test does not prove compatibility with all physical recording devices.
+
+#### Prerequisites
+
+If the Slide Recorder dependencies are not installed, run:
 
 ```bash
 npm ci --prefix slide-recorder
 ```
 
+#### Command
+
+```bash
+npm run test:browser -- --suite recorder-e2e --headed --slow-mo 500 --verbose
+```
+
+#### Underlying command
+
+```bash
+npm run test:e2e --prefix slide-recorder
+```
+
+#### Source location
+
+- `slide-recorder/`
+
+---
+
 ### 5.16 RED–GREEN Regression Tests
 
-Runs accumulated regression proof tests created during RED–GREEN development.
+**Suite:** `red-green`
+
+#### Purpose
+
+Prevent previously corrected defects from returning.
+
+#### RED–GREEN procedure
+
+During development:
+
+1. Write a test for the required behavior.
+2. Run the test against the unchanged application.
+3. Confirm that the test fails for the expected reason.
+4. Implement the application change.
+5. Run the test again.
+6. Confirm that the test passes.
+7. Retain the test for future regression testing.
+
+#### Test procedure
+
+The suite executes the accumulated RED–GREEN regression tests.
+
+Each test checks the behavior defined in its own assertions.
+
+The suite grows as developers add regression tests.
+
+#### Coverage
+
+- Previously corrected defects.
+- Previously implemented behavior.
+- Regression conditions recorded during development.
+
+#### Limitations
+
+A regression test protects only the behavior that its assertions verify.
+
+A test with weak assertions can pass while the application contains a defect.
+
+Some RED–GREEN tests do not require a browser.
+
+#### Command
 
 ```bash
 npm run test:browser -- --suite red-green --headed --slow-mo 500 --verbose
 ```
 
-**Test files:**
+#### Source files
 
 - `tests/red-green/*.test.js`
-
-This suite may contain both browser and non-browser regression tests.
 
 ---
 
 ## 6. Deployed Staging Browser Tests
 
-### List available staging suites
+The staging target connects to the deployed staging environment.
+
+Use this target to test deployed application behavior.
+
+Do not use this target for destructive tests unless the owner gives explicit approval.
+
+### 6.1 List Available Staging Suites
+
+To list the registered staging suites without executing them, run:
 
 ```bash
 npm run test:browser -- --target staging --list
 ```
 
-### 6.1 Staging Teacher and Student Roles
+### 6.2 Staging Teacher and Student Roles
 
-Runs non-destructive teacher and student session smoke checks against the deployed staging environment.
+**Suite:** `staging-roles`
 
-```bash
-npm run test:browser -- --target staging --suite staging-roles --headed --slow-mo 500 --verbose
-```
+#### Purpose
 
-**Test script:**
+Check teacher and student sessions in the deployed staging environment.
 
-- `tests/classes-data/manual/staging-roles.mjs`
+#### Test procedure
 
-Staging authentication uses the configured staging test authentication mechanism.
+- Connect to the deployed staging application.
+- Use the configured staging authentication mechanism.
+- Exercise teacher session behavior.
+- Exercise student session behavior.
+- Perform the non-destructive smoke checks.
 
-Where required, configure `STAGING_TEST_AUTH_SECRET` before running staging tests.
+#### Coverage
 
-**Windows PowerShell:**
+- Deployed staging application access.
+- Teacher authentication.
+- Student authentication.
+- Teacher and student session behavior.
+- Basic deployed application functionality.
+
+#### Authentication
+
+Staging uses its configured test-user authentication mechanism.
+
+If the environment requires `STAGING_TEST_AUTH_SECRET`, configure the secret before execution.
+
+For Windows PowerShell:
 
 ```powershell
 $env:STAGING_TEST_AUTH_SECRET="YOUR_SECRET"
 ```
 
-**macOS/Linux:**
+For macOS or Linux:
 
 ```bash
 export STAGING_TEST_AUTH_SECRET="YOUR_SECRET"
 ```
 
-Never commit authentication secrets to the repository.
+Do not commit authentication secrets to the repository.
 
-The destructive staging stress test is deliberately excluded from the centralized browser test runner.
+#### Limitations
+
+This suite is a smoke test.
+
+It does not execute all local functional tests against staging.
+
+It does not execute the destructive staging stress test.
+
+A successful smoke test does not prove that all deployed application features work.
+
+#### Command
+
+```bash
+npm run test:browser -- --target staging --suite staging-roles --headed --slow-mo 500 --verbose
+```
+
+#### Source files
+
+- `tests/classes-data/manual/staging-roles.mjs`
+- `scripts/staging-test-keychain.mjs`
 
 ---
 
 ## 7. Deployed Prototype Browser Tests
 
-### List available prototype suites
+The prototype target connects to the deployed prototype environment.
+
+Prototype authentication differs from staging authentication.
+
+Use the prototype-specific authentication mechanism.
+
+### 7.1 List Available Prototype Suites
+
+To list the registered prototype suites without executing them, run:
 
 ```bash
 npm run test:browser -- --target prototype --list
 ```
 
-### 7.1 Prototype Teacher and Student Roles
+### 7.2 Prototype Teacher and Student Roles
 
-Runs non-destructive teacher and student session smoke checks against the deployed prototype environment.
+**Suite:** `prototype-roles`
+
+#### Purpose
+
+Check teacher and student sessions in the deployed prototype environment.
+
+#### Test procedure
+
+- Connect to the deployed prototype application.
+- Use the configured prototype login mechanism.
+- Exercise teacher session behavior.
+- Exercise student session behavior.
+- Perform the non-destructive smoke checks.
+
+#### Coverage
+
+- Deployed prototype application access.
+- Prototype authentication.
+- Teacher session behavior.
+- Student session behavior.
+- Basic deployed prototype functionality.
+
+#### Authentication
+
+The prototype uses its separate temporary login mechanism.
+
+If a temporary login URL has expired, obtain a valid login URL before execution.
+
+Do not treat an expired login URL as an application regression.
+
+#### Limitations
+
+This suite does not execute all local browser tests.
+
+The local browser suites cannot automatically run against the deployed prototype.
+
+The runner rejects suites that do not support the selected target.
+
+A successful smoke test does not prove that the prototype passes the complete main-branch PR gate.
+
+#### Command
 
 ```bash
 npm run test:browser -- --target prototype --suite prototype-roles --headed --slow-mo 500 --verbose
 ```
 
-**Test script:**
+#### Source files
 
 - `tests/classes-data/manual/prototype-roles.mjs`
 
-Prototype authentication uses its separate temporary login mechanism.
-
-Local browser suites cannot simply be redirected to the deployed prototype by changing the target. Only suites explicitly registered for that target are supported.
-
 ---
 
-## 8. Running Individual Test Files
+## Test Coverage Interpretation
 
-The centralized runner can execute a specific test file without running the entire suite.
+### Test Suite Versus Individual Test
 
-```bash
-node scripts/browser-test-runner.mjs --node-test tests/classroom-functional-browser.test.js --headed --slow-mo 500 --verbose
-```
+A test suite contains one or more test files.
 
-Multiple test files can also be specified:
+A test file can contain multiple individual tests.
 
-```bash
-node scripts/browser-test-runner.mjs --node-test tests/classroom-functional-browser.test.js tests/classroom-lifecycle-browser.test.js --headed --slow-mo 500 --verbose
-```
+The number of suites does not equal the number of individual tests.
 
-Custom test-file execution supports the local target.
+### Test Procedure Versus Test Assertion
 
-## 9. Verbose Reporting
+A test procedure performs operations.
 
-Verbose mode provides terminal-based test progress independently of browser visibility.
+A test assertion checks the result of an operation.
 
-**Example output:**
+For example, a test can click the Save button without checking whether the server saves the data.
 
-```text
-START [1/1] classroom (target=local)
-START tests/classroom-functional-browser.test.js
-START real Studio controls publish private video evaluation
-PASS [1 finished] real Studio controls publish private video evaluation
-PASS classroom
-Browser suites: 1 passed, 0 failed, 0 not run.
-```
+The click alone does not prove that the Save operation works.
 
-The reporting system provides:
+A useful Save test must check the required saved state.
 
-- Suite start notifications.
-- Test file start notifications for Node test suites.
-- Individual test start and completion notifications for Node test suites.
-- PASS and FAIL indicators.
-- Execution duration.
-- Overall suite execution summary.
+### Visual Observation Versus Automated Verification
 
-Node test reporting automatically includes newly added tests executed by the runner, without requiring individual logging statements.
+Headed mode lets a developer observe browser operations.
 
-Script-based suites may provide different levels of individual test reporting.
+Slow-motion mode makes the operations easier to observe.
 
-The aggregate runner stops when a suite fails. Remaining suites are reported as not run in verbose mode.
+Verbose mode identifies the current test.
 
-## 10. Recommended Slow-Motion Settings
+These options help developers diagnose problems.
 
-| Setting | Recommended use |
+They do not improve the assertions in a test.
+
+A test can pass even when a developer observes incorrect application behavior.
+
+This condition indicates a possible gap in test coverage.
+
+### Test Failure Classification
+
+When a test fails, determine the cause before modifying the application or the test.
+
+| Classification | Description |
 |---|---|
-| `--slow-mo 0` | Normal-speed execution |
-| `--slow-mo 100` | Quick visual inspection |
-| `--slow-mo 250` | General visual testing |
-| `--slow-mo 500` | Detailed observation |
-| `--slow-mo 1000` | Slow step-by-step observation |
+| Application regression | The application violates a valid business rule. |
+| Obsolete test | The test expects behavior that the owner has replaced. |
+| Test defect | The test contains incorrect logic or assertions. |
+| Environment failure | The test environment does not meet its requirements. |
+| Authentication failure | The test cannot establish the required session. |
+| Timeout | An operation does not complete within the configured time. |
+| Intermittent failure | The same code produces inconsistent test results. |
+| Coverage gap | The test does not check an important expected result. |
 
-**Warning:** Slow-motion delays can cause otherwise passing tests to exceed their configured timeouts.
+If a test fails in slow-motion mode, repeat it at normal speed.
 
-If a test fails during slow-motion execution, repeat it without slow motion before classifying it as an application regression.
+If the test fails at normal speed, investigate the failure.
 
-## 11. Recommended Dual-Monitor Setup
+Do not increase a timeout solely to make a failing test pass.
 
-For manual observation of automated tests:
+Do not remove or weaken an assertion without the required owner approval.
 
-1. Display the headed browser on the primary monitor.
-2. Display the terminal on the secondary monitor.
-3. Enable verbose reporting.
-4. Adjust slow motion as necessary.
-5. Observe the browser behavior alongside the current test name and execution status.
+### Coverage Verification Status
 
-```bash
-npm run test:browser -- --headed --slow-mo 500 --verbose
-```
+The browser test runner defines the registered suite inventory.
 
-## 12. Browser Testing and the PR Gate
+The individual test files define the actual test procedures and assertions.
 
-Manual browser testing and automated PR acceptance are separate activities.
+The suite descriptions in this document identify the intended coverage.
 
-- Headed execution is intended for human observation and debugging.
-- Slow-motion execution is intended for manual inspection.
-- Verbose reporting is independent of browser visibility.
-- Headed and slow-motion execution must never become mandatory PR gate checks.
-- Passing a manually observed test does not replace automated assertions.
-- Normal prototype development should use the approved lightweight testing process.
-- Comprehensive browser testing can be performed separately when validating prototype changes.
-- Existing tests must not be weakened, removed or modified without the required owner approval.
+An assertion-level audit is necessary to establish the exact coverage of each individual test.
 
-The centralized browser runner inventory is not necessarily identical to the mandatory PR gate inventory.
+A successful test suite does not prove that all related business rules work.
 
-## 13. Quick Reference
+### Source of Truth
 
-| Suite | Target | Purpose |
-|---|---|---|
-| `classroom` | Local | Classroom lifecycle and evaluation |
-| `accessibility` | Local | Accessibility checks |
-| `library-shared` | Local | Instructional Libraries |
-| `library-teaching` | Local | Teacher Response Library |
-| `studio-tab` | Local | Studio tab ownership |
-| `studio-tabs` | Local | Studio navigation and layout |
-| `instructional-workspace` | Local | Workspace ownership |
-| `sync` | Local | Offline recovery and synchronization |
-| `media` | Local | Media lifecycle |
-| `classes-editors` | Local | Classes and HTML editors |
-| `module-journeys` | Local | Teacher and student journeys |
-| `prototype-ui` | Local | Prototype interfaces |
-| `workers-attachments` | Local | Media workers and attachments |
-| `captions` | Local | Caption layout |
-| `recorder-e2e` | Local | Slide Recorder |
-| `red-green` | Local | Regression proof tests |
-| `staging-roles` | Staging | Staging authentication and roles |
-| `prototype-roles` | Prototype | Prototype authentication and roles |
-
-## 14. Source of Truth
-
-The following repository files define the browser testing commands and registered suites:
-
-- [package.json](https://github.com/swanjohn99/aslVideoEval/blob/main/package.json)
-- [scripts/browser-test-runner.mjs](https://github.com/swanjohn99/aslVideoEval/blob/main/scripts/browser-test-runner.mjs)
-
-Always use the following commands to obtain the latest registered suite inventory:
-
-```bash
-npm run test:browser -- --target local --list
-npm run test:browser -- --target staging --list
-npm run test:browser -- --target prototype --list
-```
-
-## 15. Documentation Verification
-
-Last verified against main: December 24, 2026.
-
-All 18 registered suite names, target restrictions and command-line option spellings were verified against the repository source code.
-
-Individual test execution and each underlying browser launcher's support for headed and slow-motion options have not been independently verified.
-
-This document covers the centralized browser runner inventory, rather than every individual test case or mandatory PR gate test.
+- [Browser test runner](https://github.com/swanjohn99/aslVideoEval/blob/main/scripts/browser-test-runner.mjs)
+- [Package scripts](https://github.com/swanjohn99/aslVideoEval/blob/main/package.json)
+- [Test source directory](https://github.com/swanjohn99/aslVideoEval/tree/main/tests)
