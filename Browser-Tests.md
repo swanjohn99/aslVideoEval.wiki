@@ -60,7 +60,7 @@ npm run test:browser
 ### Run all local browser tests with visible browser
 
 ```bash
-npm run test:browser -- --headed --slow-mo 500 --verbose
+npm run test:browser -- --headed --slow-mo 500 --verbose --continue-on-failure
 ```
 
 ### Run multiple selected suites
