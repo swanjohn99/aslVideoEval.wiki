@@ -1051,6 +1051,7 @@ To run curated browser journeys or non-destructive deployed role checks on GitHu
 | `journey` | `all` *(default)* or one named journey | Selects which isolated Studio journeys to record (`feedback`, `quiz`, `offline`, `replacement`, `correction`, `recorder`, `caption-desktop`, `caption-mobile`, `studio-desktop`, `studio-mobile`). |
 | `run_all_browser_suites` | `false` *(default)* | On `target=isolated`, also runs `npm run test:browser -- --verbose` (with `--continue-on-failure` when enabled) and includes `browser-suites.log` in the uploaded artifact. |
 | `continue_on_failure` | `true` *(default)* | Continues remaining journeys/suites after a failure and always uploads the `.mp4` + `.srt` + `index.md` artifact. |
+| `slow_mo` | `'0'` *(default)*, `'100'`, `'250'`, `'500'` | Delays browser actions in milliseconds (`BROWSER_SLOW_MO`) for easier visual review (`0` for normal speed). |
 
 ### Artifacts
 
