@@ -13,9 +13,14 @@ Each suite description contains the following information:
 
 All commands in this section use the following options:
 
-- `--headed`: Show the browser.
+- `--headed` (alias `--head`): Show the browser.
 - `--slow-mo 500`: Add a 500 ms delay to supported browser operations.
 - `--verbose`: Show test progress in the terminal.
+
+Additional optional runner flags:
+
+- `--continue-on-failure`: Continue running remaining selected suites after a failure while still returning a non-zero exit status if any suite fails.
+- `--media=upload|record|camera`: Choose how video-dependent journeys acquire video (`upload` default using committed synthetic MP4 fixtures; opt-in `record` using Chromium fake-camera capture through the real recorder UI; opt-in `camera` for local interactive headed physical-camera capture). `--media=record` and `--media=camera` support `--target=local` only; `--media=camera` refuses headless, CI, cloud workspaces, and non-TTY shells, never falls back to fake devices, and sets `CLIPRESPONSE_DISABLE_VISUAL_SCREENSHOTS=1`.
 
 If a test exceeds its timeout, repeat the test with `--slow-mo 0`.
 
@@ -369,11 +374,12 @@ ClipResponse uses local storage and background synchronization to preserve user 
 
 #### Coverage
 
-- IndexedDB recovery.
-- Offline synchronization.
-- Synchronization retries.
-- Recovery from interrupted operations.
+- IndexedDB recovery and offline pending-media account isolation.
+- Offline synchronization, retries, and recovery from interrupted operations.
 - Preservation of local application state during tested failures.
+- Real synthetic MP4 Studio journeys: nonzero feedback markers (`00:05`, `00:30`), quiz checkpoints (`00:05`, `00:10`), instruction replacement, Library reuse, Teacher Response Library corrections, automatic student prefetch, membership revocation & cache eviction, MP4 deduplication, and personal archive export/import.
+- Responsive caption layout and keyboard-accessible published feedback checks.
+- Standalone OPFS recorder interruption recovery.
 
 #### Failure risks
 
@@ -415,19 +421,19 @@ Test the media lifecycle and media processing functions.
 
 #### Test procedure
 
-- Use synthetic media.
-- Exercise media recording functions.
-- Exercise media decoding functions.
-- Exercise media cleanup functions.
-- Check the media lifecycle under the conditions defined by the tests.
+- Exercise native camera/MediaRecorder capture, permission denial/recovery, retake, disposal, and resource cleanup (`lifecycle-browser.test.js`).
+- Decode committed synthetic MP4 fixtures (`short.mp4`, `standard.mp4`, `alternate.mp4`) and verify native seeking and frame markers (`mp4-fixtures.test.js`).
+- Run shared Studio video journeys (`studio-media-journey.test.js` and `studio-media-phase2.test.js`) using default MP4 `upload` or opt-in real recorder capture (`--media=record` / `--media=camera`):
+  - Student video submission, fresh-session native playback/seek, and classmate HTTP 403 isolation.
+  - Teacher instruction video addition, workspace persistence, and fresh-session student playback/seek.
+  - Timestamp feedback (`00:02`) with teacher video correction, draft privacy, publication, and student playback/seek.
+  - Offline queued student video submission (disconnecting before Save), reconnect commit, and fresh-session playback/seek.
 
 #### Coverage
 
-- Synthetic media recording.
-- Media decoding.
-- Media lifecycle management.
-- Media resource cleanup.
-- Media processing behavior.
+- Synthetic media recording, decoding, lifecycle management, and resource cleanup.
+- Committed MP4 fixture native decoding and seek accuracy.
+- Shared Studio upload and opt-in recording journeys (student submission, teacher instruction, timed feedback + teacher video correction, offline queued submission).
 
 #### Failure risks
 
@@ -441,25 +447,39 @@ Problems in this area can cause:
 
 #### Limitations
 
-Synthetic media does not reproduce all physical camera behavior.
+Synthetic media and `--media=record` fake-camera frames do not prove physical camera hardware compatibility or OS permission prompts.
 
-A successful test does not prove compatibility with every camera or microphone.
+Studio has no offline service worker, so lazy-loaded `mediabunny.mjs` inspection requires connectivity before Stop and offline recovery reloads after reconnect.
 
-It does not prove compatibility with every video codec.
+For physical hardware verification, run the standalone local headed walkthrough (`tests/media-functional/manual/physical-camera-walkthrough.mjs`) or `--media=camera --headed` on a local interactive machine.
 
-It does not necessarily test a complete video upload to Cloudflare R2.
+#### Commands
 
-Physical camera recording and complete upload workflows require separate coverage.
-
-#### Command
+Default (`upload` mode):
 
 ```bash
 npm run test:browser -- --suite media --headed --slow-mo 500 --verbose
 ```
 
+Opt-in simulated camera recording (works headless or headed):
+
+```bash
+npm run test:browser -- --suite media --media=record --verbose
+npm run test:browser -- --suite media --media=record --headed --verbose
+```
+
+Opt-in physical camera recording (local interactive headed workstation only):
+
+```bash
+npm run test:browser -- --suite media --media=camera --headed --verbose
+HEADED=1 node tests/media-functional/manual/physical-camera-walkthrough.mjs
+```
+
 #### Source files
 
 - `tests/media-functional/*.test.js`
+- `tests/helpers/media-acquisition.mjs`
+- `tests/media-functional/manual/physical-camera-walkthrough.mjs` (manual walkthrough, outside automated discovery)
 
 ---
 
@@ -1016,6 +1036,29 @@ npm run test:browser -- --target prototype --suite prototype-roles --headed --sl
 #### Source files
 
 - `tests/classes-data/manual/prototype-roles.mjs`
+
+---
+
+## 8. GitHub Actions Manual Video Review (MP4 + SRT)
+
+To run curated browser journeys or non-destructive deployed role checks on GitHub Actions and download recorded `.mp4` videos with matching `.srt` subtitles, open **GitHub Actions → Manual video review → Run workflow** (`.github/workflows/manual-video-review.yml`).
+
+### Workflow options
+
+| Input | Options / Default | Purpose |
+|---|---|---|
+| `target` | `isolated` *(default)*, `prototype`, `staging` | `isolated` starts a disposable app inside the GitHub runner (no live secrets). `prototype` and `staging` run non-destructive teacher/student role checks against the deployed site in their dedicated GitHub Environment. |
+| `journey` | `all` *(default)* or one named journey | Selects which isolated Studio journeys to record (`feedback`, `quiz`, `offline`, `replacement`, `correction`, `recorder`, `caption-desktop`, `caption-mobile`, `studio-desktop`, `studio-mobile`). |
+| `run_all_browser_suites` | `false` *(default)* | On `target=isolated`, also runs `npm run test:browser -- --verbose` (with `--continue-on-failure` when enabled) and includes `browser-suites.log` in the uploaded artifact. |
+| `continue_on_failure` | `true` *(default)* | Continues remaining journeys/suites after a failure and always uploads the `.mp4` + `.srt` + `index.md` artifact. |
+
+### Artifacts
+
+Each run uploads a 7-day artifact containing:
+
+- `*.mp4` (H.264 `yuv420p` with `faststart`) and matching `*.srt` subtitle files.
+- `index.md` summarizing capture results and review intervals.
+- `browser-suites.log` when `run_all_browser_suites` is checked.
 
 ---
 
