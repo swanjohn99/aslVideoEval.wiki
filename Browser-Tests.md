@@ -411,6 +411,23 @@ npm run test:browser -- --suite sync --headed --slow-mo 500 --verbose
 
 - `tests/functional-sync/browser/*.test.js` (includes `archive-import.test.js` and `personal-archive-export.test.js`)
 
+#### Independent Library copies (#491)
+
+Run these prototype checks with Node 22 and installed Playwright Chromium. They use isolated local teachers and temporary storage. The browser files are in `tests/functional-sync/browser/`. The sync suite above includes all five. To focus on the new checks in Bash, run
+
+```bash
+ASL_BROWSER_VERBOSE=1 node --test --test-concurrency=2 tests/functional-sync/browser/{library-copy-recovery,library-copy-activity,library-live-copy,library-copy-launchers,library-copy-video}.test.js
+node --test tests/functional-sync/library-additive-copy.test.js
+```
+
+1. **Offline recovery (#497)** — `library-copy-recovery.test.js` queues a lesson, closes the source and restarts Chromium with its saved profile. A different teacher should see no private task. Offline access with a mismatched cached account should ask for reconnection. Switch back and reconnect two Classes tabs. After a rejected account switch and a lost response, look for one completed copy and one saved entry with the original ID. The destination stays closed.
+2. **Activity (#499)** — `library-copy-activity.test.js` simulates a temporary outage and a rejection for two lessons with the same name. Look for distinct identifiers and Retry only on the waiting copy. Retry it, expand Recently completed and confirm the saved copy appears. Discard the rejected local copy in Lesson Library. Only its error should disappear.
+3. **Open Library (#499)** — `library-live-copy.test.js` opens an editor and a reader, selects Favorites, searches and expands a class. Leave the rename dialog open when another tab adds a class. Look for the locked pending copy only in the editor, then one confirmed copy in both tabs. Check the selection, scroll position and filters. Discard one rename and save another. All copies should survive.
+4. **Classes and Studio (#501)** — `library-copy-launchers.test.js` cancels and then names a Class template, adds a unit to open editor and reader tabs, and starts matching assignment copies from Classes and Studio during another save. Look for two distinct assignments and the independent save. An unfinished Studio instruction should stay intact. After clearing it, copy the lesson and reload all four Libraries.
+5. **Video replacement (#501)** — `library-copy-video.test.js` pauses a replacement upload. Add to Library should ask you to wait. After the replacement finishes, copy again. Only one lesson should be saved, with the replacement video.
+
+The companion integration file checks simultaneous creates, preservation of an unrelated draft, denied edits and deletes, and an injected quota failure. The browser checks use real local persistence and controlled network failures. They do not assess production deployment or screen-reader narration.
+
 ---
 
 ### 5.9 Media Lifecycle
