@@ -1,3 +1,11 @@
+# ClipResponse Wiki
+
+- **[[How to Use Guide|How-to-Use-Guide]]** — Comprehensive teacher and student user manual (7 chapters with screenshots).
+- **[[Browser Tests|Browser-Tests]]** — Local, staging, and prototype browser test suites and visual review workflows.
+- **[[Line Ending Policy|Notes]]** — Cross-platform LF/CRLF repository policy.
+
+---
+
 # ClipResponse engineering notes
 <html>
 <body>
