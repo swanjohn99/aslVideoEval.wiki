@@ -44,6 +44,7 @@ ClipResponse separates **course structure**, **reusable content**, and **day-to-
 | **Help Center** | `/help` (or Account Menu → Help) | Teachers & Students | Built-in searchable documentation cached for offline access. |
 
 ![ClipResponse Teacher Classes Workspace Overview](images/how-to-use/05-teacher-classes-overview.png)
+**Highlighted callouts:** **(1)** Create a new class · **(2)** Add a class from the Class Library · **(3)** Filter by Favorites, All, Draft, Published, or Inactive · **(4)** Open embedded Edit in Studio authoring · **(5)** Activity status & Account menu
 
 > **Important — One Authoring Editor vs. One Studio Tab:**
 > - **Classes** and each of the four **Instructional Libraries** have their own independent editor lock — you can edit all five simultaneously in separate tabs. A second tab of the *same* workspace opens in **read-only** mode showing saved content only.

@@ -21,6 +21,7 @@ Welcome to **Teacher Evaluation Studio**—the workspace where you watch student
 By default, **Teacher Evaluation Studio** displays your **published classes** and the published lessons and assignments inside them. It is designed to keep your focus on reading student comments, watching student submissions, and giving feedback—while class structure, schedules, and student lists stay neatly organized in **Classes**.
 
 ![Teacher Evaluation Studio overview showing the main video panel, student-grouped submissions, and expandable right-hand navigation panel](images/how-to-use/16-teacher-studio-overview.png)
+**Highlighted callouts:** **(1)** Open Classes or Libraries in a separate tab · **(2)** Click a student submission video to evaluate · **(3)** Mark student Review done (independent of publishing)
 
 ### Key Parts of the Studio Screen
 
@@ -80,6 +81,7 @@ In **assignments** and **private lessons**, Teacher Studio organizes student wor
 Timestamped evaluation lets you attach signed ASL demonstration clips, written feedback, and private grading notes to exact moments in a student's video.
 
 ![Teacher timestamped evaluation feedback showing chronological timestamp buttons below the video seeker and the side-panel feedback editor](images/how-to-use/17-teacher-timestamped-feedback.png)
+**Highlighted callouts:** **(1)** Chronological amber feedback timestamp buttons below seeker · **(2)** Upload, Record, or Add a demonstration clip from Library · **(3)** Written feedback (visible to student when published) · **(4)** Done (save & resume), Publish, or Remove Feedback · **(5)** Close feedback panel without losing unsaved work
 
 ### Timestamped Evaluation vs. Ordinary Timestamped Comments
 
@@ -124,6 +126,7 @@ ClipResponse keeps formal teacher evaluations completely separate from ordinary 
 10. **Save and resume:** Click **`Done`** to save your feedback (using its current Draft or Published status), close the editor panel, and automatically resume the student's video.
 
 ![Teacher Response Library modal for reusing and saving signed demonstration clips](images/how-to-use/15-teacher-response-library.png)
+**Highlighted callouts:** **(1)** Add a reusable signed feedback clip or note · **(2)** Search saved feedback responses
 
 ### Important Behaviors While Editing Feedback
 

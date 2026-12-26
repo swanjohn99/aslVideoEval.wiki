@@ -59,6 +59,7 @@ If your camera shows a black screen or ClipResponse reports that it cannot open 
 When you visit ClipResponse while signed out, you arrive at the **Landing Page**. From here you can sign in using your existing school or personal account—there are no separate ClipResponse passwords to remember.
 
 ![ClipResponse public landing page with sign-in options](images/how-to-use/01-landing-page.png)
+**Highlighted callouts:** **(1)** Top navigation links · **(2)** Sign-in with Google or Microsoft
 
 ### How to sign in
 
@@ -81,6 +82,7 @@ When you visit ClipResponse while signed out, you arrive at the **Landing Page**
 The first time you sign in to ClipResponse, the **Welcome to ClipResponse!** screen asks how you want to start.
 
 ![Welcome to ClipResponse onboarding screen with teacher and student role choices](images/how-to-use/02-welcome-onboarding.png)
+**Highlighted callouts:** **(1)** Choose Student (Participating) role
 
 ### How to complete onboarding
 
@@ -99,6 +101,7 @@ The first time you sign in to ClipResponse, the **Welcome to ClipResponse!** scr
 ClipResponse keeps its primary navigation controls in fixed, predictable positions across the top bar so you never have to hunt for hidden menus.
 
 ![Account menu open in the top-right corner of the ClipResponse top bar](images/how-to-use/03-account-menu.png)
+**Highlighted callouts:** **(1)** Account initials menu trigger · **(2)** Switch Teaching/Participating mode, Settings, Help & Sign out
 
 ### Top-bar controls at a glance
 
@@ -169,6 +172,7 @@ In **Studio**, the standalone Settings button was replaced by the shared **Activ
 ClipResponse is designed so you can organize your work across multiple browser tabs without accidentally overwriting your own changes.
 
 ![Read-only tab banner displayed when a second tab of the same workspace is opened](images/how-to-use/23-read-only-tab-banner.png)
+**Highlighted callouts:** **(1)** Editing controls disabled while in read-only mode
 
 ### Five independent instructional workspaces + one active Studio tab
 
@@ -242,6 +246,7 @@ ClipResponse is built around **visual-first, Deaf-friendly design** and predicta
 ClipResponse includes a built-in **Help & Documentation** center (`/help`) that works **even when you are offline**.
 
 ![Built-in ClipResponse Help & Documentation center with role filter and search](images/how-to-use/04-help-center.png)
+**Highlighted callouts:** **(1)** Search Help Center articles · **(2)** Browse topics by category · **(3)** Offline-cached article content
 
 ### How to open and use Help & Documentation
 

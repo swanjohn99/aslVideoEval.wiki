@@ -41,6 +41,7 @@ This chapter walks you through creating rich, accessible instructional content i
 In ClipResponse, structural settings (class and unit organization, titles, `Draft` / `Published` status, schedules, student access lists, and assignment rules) live in **Classes** (or the **Instructional Libraries**). Instructional content—your ASL videos, written directions, pictures, downloadable handouts, and quiz questions—is authored inside **Embedded Studio Authoring** (`Studio · Edit`).
 
 ![Embedded Studio Authoring workspace showing Back to Classes, Assignment quiz controls, and the Teacher instructions panel](images/how-to-use/10-embedded-studio-authoring.png)
+**Highlighted callouts:** **(1)** Return to Classes without reloading
 
 ### Opening Edit in Studio from Classes or a Library
 
@@ -226,6 +227,7 @@ If you want to sign alongside a slide deck (for example, vocabulary slides, gram
 Assignment response options and recording rules are configured inside **Classes** (under **Edit assignment** → **Assignment options**), keeping the Studio instruction area clean and uncluttered.
 
 ![Edit assignment dialog showing assignment name, schedule, and Assignment options including Expected response format](images/how-to-use/11-assignment-settings-and-restrictions.png)
+**Highlighted callouts:** **(1)** Expected response format (UDL guidance) · **(2)** Video recording restrictions (continuous, timed, max attempts)
 
 To configure an assignment:
 

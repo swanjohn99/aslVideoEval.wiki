@@ -111,6 +111,7 @@ Whenever ClipResponse is uploading a video, syncing a class or Library copy, or 
 3. Press **Esc** or click outside the popup to close it at any time.
 
 ![ClipResponse Activity drawer showing background upload and sync status](images/how-to-use/22-activity-drawer.png)
+**Highlighted callouts:** **(1)** Activity button in top bar · **(2)** Pending uploads, sync errors, waiting tasks & 24h history
 
 > **Note:** The Activity popup is non-modal—it **never opens automatically**, **never resizes your workspace**, and **never interrupts video playback or recording**. Both teachers and students use the exact same Activity interface.
 
@@ -283,6 +284,7 @@ ClipResponse protects your work when you have multiple browser tabs open in the 
 - **Duplicate tabs of the same workspace become read-only:** If you open a second **Classes** tab (or a second **Lesson Library** tab), the first tab keeps editing control and the extra tab opens in **read-only** mode showing only saved content. In read-only mode you can search, expand, browse, refresh, and export a Library `.zip`, but editing, **Edit in Studio**, saving, and importing a `.zip` are disabled.
 
 ![Read-only workspace tab banner in ClipResponse](images/how-to-use/23-read-only-tab-banner.png)
+**Highlighted callouts:** **(1)** Editing controls disabled while in read-only mode
 
 **How to switch editing to a read-only tab:**
 
@@ -319,6 +321,7 @@ ClipResponse includes a searchable, built-in **Help Center** at `/help` that wor
 2. Browse topics by role (Teacher or Student) or use the search box to find step-by-step articles on offline mode, pending uploads, save conflicts, media retention, and camera troubleshooting.
 
 ![ClipResponse built-in Offline Help Center](images/how-to-use/04-help-center.png)
+**Highlighted callouts:** **(1)** Search Help Center articles · **(2)** Browse topics by category · **(3)** Offline-cached article content
 
 ---
 

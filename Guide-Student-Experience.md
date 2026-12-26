@@ -21,6 +21,7 @@ Welcome to ClipResponse! This guide walks you step by step through joining your 
 Students join a ClipResponse class using a unique **invitation link** provided by their teacher (teachers cannot manually add new students by email).
 
 ![Joining a ClipResponse class via a teacher's invitation link](images/how-to-use/18a-class-invitation-join.png)
+**Highlighted callouts:** **(1)** Enter invitation code (if required) · **(2)** Join the class
 
 ### Step-by-Step: Joining with an Invitation Link
 
@@ -43,6 +44,7 @@ Students join a ClipResponse class using a unique **invitation link** provided b
 After signing in, **Student Classes** shows all of the classes you belong to, organized so you can find active work quickly.
 
 ![Student Classes overview showing Published and Inactive classes, Favorites stars, and personal Tags](images/how-to-use/18-student-classes-overview.png)
+**Highlighted callouts:** **(1)** Filter by personal Favorites or Published / Inactive · **(2)** Enrolled class with schedule and quick open
 
 ### Published vs. Inactive Classes
 
@@ -69,6 +71,7 @@ You can organize both **Published** and **Inactive** classes in whatever way wor
 Click any class to open **Student Studio**, where you watch instructional videos, join lesson discussions, submit assignments, and review teacher feedback.
 
 ![Student Studio showing Teacher instructions, response format notice, and assignment response controls](images/how-to-use/19-student-studio-assignment.png)
+**Highlighted callouts:** **(1)** Add your video or written response
 
 ### Lessons vs. Assignments
 
@@ -186,6 +189,7 @@ Some assignment instructional videos include **inline video quizzes** built dire
 When your teacher publishes timestamped feedback on your video, Student Studio displays it using the exact same timeline and playback experience your teacher uses—in a clean, read-only view.
 
 ![Reviewing published teacher timestamped feedback in Student Studio](images/how-to-use/20-student-feedback-review.png)
+**Highlighted callouts:** **(1)** Published amber timestamp button (auto-pauses during playback) · **(2)** Read-only published teacher feedback panel · **(3)** Close feedback panel
 
 ### How to Watch and Navigate Your Teacher's Feedback
 
@@ -211,6 +215,7 @@ When your teacher publishes timestamped feedback on your video, Student Studio d
 ClipResponse lets you save a permanent, read-only personal snapshot of your own class work to keep on your computer—even after a class ends.
 
 ![Viewing an exported Student Class Archive in the amber-header Archive Viewer](images/how-to-use/21-student-class-archive.png)
+**Highlighted callouts:** **(1)** Student Class Archive export / import controls
 
 ### Exporting Your Work (`.clipresponse` File)
 

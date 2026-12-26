@@ -23,6 +23,7 @@ The **Classes** workspace is where teachers create and organize courses, configu
 When you open **Classes** in Teacher mode, you see all of your classes in a clean, searchable outline.
 
 ![Teacher Classes workspace overview showing filters, search, and class columns](images/how-to-use/05-teacher-classes-overview.png)
+**Highlighted callouts:** **(1)** Create a new class · **(2)** Add a class from the Class Library · **(3)** Filter by Favorites, All, Draft, Published, or Inactive · **(4)** Open embedded Edit in Studio authoring · **(5)** Activity status & Account menu
 
 ### Top toolbar controls
 
@@ -102,6 +103,7 @@ ClipResponse strictly protects student work against accidental deletion:
 Open **Edit Class** from a class's **`More ▾`** menu (or by clicking its schedule). All changes in **Edit Class** apply when you click **Done** and discard when you click **Cancel** (except **Student access**, which opens its own panel where changes apply immediately).
 
 ![Edit Class dialog showing schedule, timezone, student comments, content downloads, and retention settings](images/how-to-use/06-teacher-edit-class-dialog.png)
+**Highlighted callouts:** **(1)** Class title · **(2)** Class timezone and default deadline time · **(3)** Save class changes
 
 ### Every setting in Edit Class
 
@@ -153,6 +155,7 @@ If you move a started assignment—or a unit or class containing a started assig
 ClipResponse uses a strict top-down schedule hierarchy so course dates stay consistent and predictable.
 
 ![Edit Assignment dialog showing schedule, start time, expected response format, video recording rules, and grace period](images/how-to-use/07-teacher-assignment-editor.png)
+**Highlighted callouts:** **(1)** Assignment title · **(2)** Save assignment settings
 
 ### How hierarchical scheduling works
 
@@ -215,6 +218,7 @@ Every saved class has **one stable, unique invitation link** built from your act
 ### How students join using your invitation link
 
 ![Class invitation enrollment page where students enter their coupon code to join](images/how-to-use/18a-class-invitation-join.png)
+**Highlighted callouts:** **(1)** Enter invitation code (if required) · **(2)** Join the class
 
 1. The student opens your invitation link in Google Chrome.
 2. If signed out, they sign in with Google or Microsoft (and complete first-time onboarding if new) and are returned automatically to the class invitation page.
@@ -230,6 +234,7 @@ You can open **Student access** in three ways for both **Classes** and **Assignm
 - Click **Manage student access…** inside **Edit Class** or **Edit Assignment**.
 
 ![Two-column Student access panel showing No access on the left and Has access on the right](images/how-to-use/08-teacher-student-access.png)
+**Highlighted callouts:** **(1)** Two-column Student Access list (No access vs. Has access) · **(2)** Close Student Access dialog
 
 Notice the **`Changes apply immediately`** badge at the top: unlike **Edit Class** or **Edit Assignment**, actions inside **Student access** take effect on the server right away.
 

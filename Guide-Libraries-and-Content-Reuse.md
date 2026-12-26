@@ -53,6 +53,7 @@ The four Instructional Libraries share the exact same tree view, search, tags, f
 ## 2. Navigating & Managing Instructional Libraries
 
 ![Instructional Library overview showing search, Favorites, Tags filters, Create button, More menu, and Activity](images/how-to-use/13-instructional-library-overview.png)
+**Highlighted callouts:** **(1)** Create a new Library entry
 
 ### Shared Tree, Search, Tags, and Favorites
 
@@ -94,6 +95,7 @@ If you open a **second tab** of the *same* Library (for example, two **Lesson Li
 Whenever you insert content from a Library—starting a class from **Class Library**, adding a unit to a class, or adding a lesson or assignment to a unit—the Library Picker lets you choose between **Link** and **Copy**.
 
 ![Library Picker modal explaining Copy versus Link when adding reusable content](images/how-to-use/14-library-picker-link-vs-copy.png)
+**Highlighted callouts:** **(1)** Search reusable Library entries · **(2)** Dismiss picker safely (even during refresh)
 
 ### Choosing Link or Copy
 
@@ -252,6 +254,7 @@ All **five** Libraries—**Class**, **Unit**, **Lesson**, **Assignment**, and **
 During ASL evaluation, teachers frequently give similar signed coaching tips—such as reminders about handshape clarity, facial grammar (non-manual markers), signing space, or pacing. The **Teacher Response Library** lets you save those signed video clips and written notes once and reuse them in seconds.
 
 ![Teacher Response Library showing search, Favorites filter, New entry, More menu, and Activity](images/how-to-use/15-teacher-response-library.png)
+**Highlighted callouts:** **(1)** Add a reusable signed feedback clip or note · **(2)** Search saved feedback responses
 
 ### Creating and Organizing Reusable Responses
 
