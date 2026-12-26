@@ -1041,7 +1041,13 @@ npm run test:browser -- --target prototype --suite prototype-roles --headed --sl
 
 ## 8. GitHub Actions Manual Video Review (MP4 + SRT)
 
-To run curated browser journeys or non-destructive deployed role checks on GitHub Actions and download recorded `.mp4` videos with matching `.srt` subtitles, open **GitHub Actions → Manual video review → Run workflow** (`.github/workflows/manual-video-review.yml`).
+Visual verification tests are executed **automatically on GitHub Actions** (not manually clicked by a human). Open **GitHub Actions → Manual video review → Run workflow** (`.github/workflows/manual-video-review.yml`) to run curated browser journeys or non-destructive deployed role checks and download the recorded evidence.
+
+During each run, Playwright drives the browser automatically while recording the session as an `.mp4` video. The step-by-step verbose reviewer instructions (what is happening, what to look for, and pass criteria) are automatically turned into:
+
+- **Timed `.srt` subtitle files** synchronized with the video so even an unfamiliar reviewer knows what to check at every moment.
+- **Burned-in `MANUAL REVIEW REQUIRED` visual overlays** (red border and caption) on the `.mp4` during active visual-verification checkpoints.
+- **Timestamped review intervals in `index.md`** pointing directly to the exact seconds in each video that require human judgment.
 
 ### Workflow options
 
@@ -1057,24 +1063,25 @@ To run curated browser journeys or non-destructive deployed role checks on GitHu
 
 Each run uploads a 7-day artifact containing:
 
-- `*.mp4` (H.264 `yuv420p` with `faststart`) and matching `*.srt` subtitle files.
-- `index.md` summarizing capture results and review intervals.
+- `*.mp4` (H.264 `yuv420p` with `faststart`) with burned-in `MANUAL REVIEW REQUIRED` checkpoint cues.
+- Matching `*.srt` subtitle files generated directly from the journey's verbose step instructions.
+- `index.md` summarizing capture results and exact timestamp intervals to inspect.
 - `browser-suites.log` when `run_all_browser_suites` is checked.
 
-### Local Manual Visual-Verification Walkthroughs
+### Staging New Visual Journeys on `prototype` (Before `main` Integration)
 
-In addition to the hosted GitHub Actions journeys above, standalone automated-execution / visual-verification walkthroughs can be run locally through `scripts/browser-test-runner.mjs` with `--head`, `--slow-mo`, and `--verbose` (for example, exploratory walkthroughs added on `prototype` before `.github/workflows/manual-video-review.yml` is updated on `main`).
+Because `prototype-policy.mjs` protects `.github/workflows/*` and `scripts/*` on the `prototype` branch, newly added visual verification walkthroughs are staged under `tests/classes-data/manual/` while on `prototype` (where they can be run locally with `--head --slow-mo 500 --verbose`), and then registered in `scripts/video-review/` and `.github/workflows/manual-video-review.yml` during `main` integration so GitHub Actions records their `.mp4` + `.srt` automatically.
 
 #### Unit Library Local-First Import/Export & Duplicate Preview (`#621`)
 
-- **Script:** `tests/classes-data/manual/unit-library-import-visual-review.mjs` (added on `prototype`; planned to be registered as the `library-import` journey in `manual-video-review.yml` during `main` integration).
-- **Command:**
+- **Staged script on `prototype`:** `tests/classes-data/manual/unit-library-import-visual-review.mjs` (to be wired as the `library-import` journey in `manual-video-review.yml` for GitHub Actions `.mp4` + `.srt` recording during `main` integration).
+- **Local run command (headed + slow-mo + verbose):**
 
 ```sh
 node scripts/browser-test-runner.mjs --script tests/classes-data/manual/unit-library-import-visual-review.mjs --head --slow-mo 500 --verbose
 ```
 
-- **Verbose reviewer output:** Passing `--verbose` (or `BROWSER_VERBOSE=1`) prints `WHAT IS HAPPENING`, `WHAT TO LOOK FOR`, and `PASS CRITERIA` before each step so an unfamiliar reviewer can verify every checkpoint visually:
+- **Verbose reviewer cues (and SRT checkpoints once wired into `manual-video-review.yml`):** Prints `WHAT IS HAPPENING`, `WHAT TO LOOK FOR`, and `PASS CRITERIA` for every step:
   1. **Seed Unit Library:** Creates `"Unit 1 Fingerspelling"` with lesson `"Alphabet Demo"` and a synthetic MP4 video.
   2. **Export `.zip`:** Exports the Unit Library and confirms `Exported 1 entries, 1 videos, and 0 attachments.` in the status bar.
   3. **Identical re-import (default skip):** Re-imports the same `.zip` and pauses on the preview dialog (`0 new, 1 identical, 0 matching title with different content`, **Skip identical entries (recommended)** checked by default); confirms `Skipped 1 identical unit` and that only 1 card remains.
