@@ -411,6 +411,69 @@ npm run test:browser -- --suite sync --headed --slow-mo 500 --verbose
 
 - `tests/functional-sync/browser/*.test.js` (includes `archive-import.test.js` and `personal-archive-export.test.js`)
 
+#### Studio viewers, recovery and dismissal
+
+These checks cover [#547](https://github.com/swanjohn99/aslVideoEval/issues/547), [#548](https://github.com/swanjohn99/aslVideoEval/issues/548), [#549](https://github.com/swanjohn99/aslVideoEval/issues/549) and [#550](https://github.com/swanjohn99/aslVideoEval/issues/550). Use a checkout containing [the implementation and tests](https://github.com/swanjohn99/aslVideoEval/tree/2152699c54acf9463042093ee7069b81bb2e06ff). The examples use Node 22 and Chromium on macOS. Run from the project root in Bash. Each run creates local synthetic accounts and temporary storage. Use the operating system’s real temporary path on macOS so the offline fixture can resolve shared modules.
+
+```bash
+npm run preflight:setup
+export TMPDIR="$(cd "${TMPDIR:-/tmp}" && pwd -P)"
+for file in tests/red-green/{viewer-content-547,picker-refresh-550}.test.js \
+  tests/functional-sync/browser/{studio-viewers,studio-pending-media,dialog-retry}.test.js \
+  tests/media-functional/recorder-navigation.test.js; do
+  HEADED=1 ASL_BROWSER_VERBOSE=1 node --test "$file" || break
+done
+```
+
+The terminal prints each action and what to look for. Record the screen locally to pause or replay short transitions. The normal headless commands are `npm run test:sync:browser` and `npm run test:media:lifecycle`. Run the two nonvisual companions with `node --test tests/functional-sync/viewer-media.test.js tests/red-green/viewer-help-547.test.js`. The two browser regression proofs also run through RED–GREEN.
+
+For the additional hands-on checks, use a disposable local teacher profile, a second synthetic student, and two visibly different generated clips. Use the same profile for the teacher's tabs. Use a separate browser context for the student. Never use real submissions. In the browser network panel, throttle or block only the request under review and restore normal networking after each case. Record the revision, browser, reviewer, date, outcome, and a screenshot or timestamp for each scenario in the [coverage matrix](https://github.com/swanjohn99/aslVideoEval/blob/67110d1cb146a1206495b8a1edf5b8e791ae2b00/docs/functional-coverage-matrix.md#manual-review-evidence). A passing script does not supply a human verdict.
+
+**V547 · Teacher viewing saved content**
+
+1. In Classes, save an instruction video and a two-choice assignment quiz. Copy the class, unit and assignment to their Libraries. Use a video lesson in Lesson Library. Keep the editable tab open for each workspace.
+2. From a second tab choose View in Studio. Seek to 30 seconds and play. Check the read-only banner, the current item, the saved quiz choices, key and response setting where applicable. Use Back. Confirm the same search, filters, expanded rows, selection and scroll position.
+3. Open another viewer while the editor has an unfinished change. Compare saved text, images and attachments. Test a locked occurrence against a newer Library version. Disconnect after caching and repeat. Reconnect and revoke access in the synthetic setup, then refresh.
+
+Pass when navigation stays in the originating tab, the saved version plays, private changes stay private and no write, quiz attempt or lock takeover occurs. Fail on an empty shell, a wrong version, an enabled mutation, a lost parent selection or content that stays accessible after confirmed revocation. An uncached item must explain why it cannot open.
+
+Sources include `studio-viewers.test.js`, `viewer-content-547.test.js`, `viewer-media.test.js` and `viewer-help-547.test.js` in the paths above.
+
+**F548 · Teacher feedback during a stalled upload**
+
+1. Open the student submission in Evaluation Studio, pause at five seconds, type a distinctive note and attach the alternate video. The script holds media preflight. Check that editing locks while scrolling, playback and Close remain usable.
+2. Close during playback. Let synchronization finish while closed. Repeat with a reload. Select the original marker and choose Done. Confirm exactly one attachment, the original text and no published student feedback.
+3. Repeat while delaying the feedback save, then fail it and retry. Change the selected submission before releasing the original request. Check the same controls wherever feedback is available in Edit Lesson and Edit Assignment. In read-only views check that authoring stays unavailable.
+
+Pass when the player advances, the closed panel stays closed, and only the intended draft recovers. Fail on a frozen panel, silent loss, duplicate clip, surprise publication or changes to another selection. Source files include `studio-pending-media.test.js` and `tests/functional-domain/evaluation-media-recovery.test.js`.
+
+**R549 · Recorder and durable recovery**
+
+1. Record and stop. Try browser Back, Escape and Close separately, declining discard each time. Retake and save. Try Back while saving, fail the local save, play the retained preview, then retry. Also deny camera permission and retry after restoring it.
+2. For a feedback attachment, video comment and instruction replacement, disconnect while upload is pending. Try Studio Back and browser Back separately. Before local acceptance expect a guard. After the local save confirmation leave, select a different item, then reconnect, reload and reopen the original. For offline reload use a cached Classes shell. An uncached Studio document needs connectivity to load.
+3. Check the original account, item, timestamp, revision and media. Repeat with a conflicting change before reconnecting. Confirm that reviewing a conflict preserves the newer work.
+
+Pass when the retake survives failure, the camera stops on exit, and each accepted operation resolves once on its original target. Fail on a missing draft, stale update, duplicate, blocked exit after durable acceptance or a stream left active. Browser capture uses a simulated camera. Only a real-device reviewer can judge physical camera quality.
+
+Sources include `recorder-navigation.test.js`, `tests/media-functional/lifecycle-browser.test.js`, `studio-pending-media.test.js` and `tests/functional-sync/browser/video-journeys.test.js`.
+
+**D550 · Refresh and pending writes**
+
+1. In Classes choose Add class from Library. While revisions are delayed, search the cached entries. Close, reopen and press Escape. Reopen again and enter a different search before releasing the response. Check focus on the launcher after dismissal.
+2. Start Copy and Link separately. Repeat slow saves for student access, quiz questions, class/unit/lesson/assignment names, class tags, submission settings and Teaching Library rename. Try both Close controls where present, Cancel, Escape and the parent’s Back action where offered. Try changing a quiz field during save.
+3. Interrupt each write and retry. Reopen another item before a delayed read returns. Verify the original target and final state after refresh. The automated dialogs use delayed persistence callbacks. Confirm server state separately in the integrated workspace.
+
+Pass when reads dismiss immediately, writes cannot be duplicated or silently discarded, and failure restores usable controls with the draft intact. Waiting during a write protects its target and avoids implying that dismissal cancels an accepted change. Fail on conflicting controls, silent waits, stale updates or lost focus. Sources are `picker-refresh-550.test.js` and `dialog-retry.test.js`.
+
+**Evidence from 2026-12-26**
+
+Codex inspected these synthetic Chromium frames on macOS at `2152699c`. The observations cover the pictured transitions. Extended hands-on review remains pending.
+
+- V547 shows the [read-only player at 30 seconds](https://github.com/swanjohn99/aslVideoEval/wiki/images/studio-2152699c/viewer.png).
+- F548 shows [5.2 seconds during synchronization](https://github.com/swanjohn99/aslVideoEval/wiki/images/studio-2152699c/feedback.png), [5.6 seconds after Close](https://github.com/swanjohn99/aslVideoEval/wiki/images/studio-2152699c/closed.png) and [the original note with the alternate clip](https://github.com/swanjohn99/aslVideoEval/wiki/images/studio-2152699c/recovered.png).
+- R549 shows a [retained recorder preview after local save failure](https://github.com/swanjohn99/aslVideoEval/wiki/images/studio-2152699c/retry.png).
+- D550 shows [Close during refresh](https://github.com/swanjohn99/aslVideoEval/wiki/images/studio-2152699c/picker.png) and [focus back on the launcher](https://github.com/swanjohn99/aslVideoEval/wiki/images/studio-2152699c/returned.png).
+
 #### Independent Library copies (#491)
 
 Run these prototype checks with Node 22 and installed Playwright Chromium. They use isolated local teachers and temporary storage. The sync suite includes the five files under `tests/functional-sync/browser/`. The busy Class Library check lives under `tests/red-green/`. Run all six in visible Chromium windows, one at a time, from the project root in Bash. The terminal shows a numbered step and a visual cue for each phase.
