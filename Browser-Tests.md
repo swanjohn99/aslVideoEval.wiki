@@ -371,13 +371,14 @@ ClipResponse uses local storage and background synchronization to preserve user 
 - Use IndexedDB-backed recovery mechanisms.
 - Exercise synchronization retry operations.
 - Check application recovery after a synchronization failure.
+- Exercise encrypted personal class archive export and import (`archive-import.test.js`, `personal-archive-export.test.js`), including rejecting a forged archive re-encrypted with a valid account key after substituting video bytes and recomputing descriptors (#359), verifying authentic archive import with `X-Archive-Media-Digest`, opening and playing the video offline after membership removal, and rejecting cross-account imports. With `--verbose` (`ASL_BROWSER_VERBOSE=1`), `archive-import.test.js` prints `STEP 1/4`–`STEP 4/4` plain-language `LOOK FOR:` visual-verification guidance.
 
 #### Coverage
 
 - IndexedDB recovery and offline pending-media account isolation.
 - Offline synchronization, retries, and recovery from interrupted operations.
 - Preservation of local application state during tested failures.
-- Real synthetic MP4 Studio journeys: nonzero feedback markers (`00:05`, `00:30`), quiz checkpoints (`00:05`, `00:10`), instruction replacement, Library reuse, Teacher Response Library corrections, automatic student prefetch, membership revocation & cache eviction, MP4 deduplication, and personal archive export/import.
+- Real synthetic MP4 Studio journeys: nonzero feedback markers (`00:05`, `00:30`), quiz checkpoints (`00:05`, `00:10`), instruction replacement, Library reuse, Teacher Response Library corrections, automatic student prefetch, membership revocation & cache eviction, MP4 deduplication, and personal archive export/import with v2 media-fingerprint-bound completion seals (#359).
 - Responsive caption layout and keyboard-accessible published feedback checks.
 - Standalone OPFS recorder interruption recovery.
 
@@ -390,6 +391,7 @@ Problems in this area can cause:
 - Duplicate synchronization operations.
 - Inconsistent local and server data.
 - Changes that remain pending indefinitely.
+- Acceptance of tampered archive media or broken offline archive playback after membership revocation.
 
 #### Limitations
 
@@ -407,7 +409,7 @@ npm run test:browser -- --suite sync --headed --slow-mo 500 --verbose
 
 #### Source files
 
-- `tests/functional-sync/browser/*.test.js`
+- `tests/functional-sync/browser/*.test.js` (includes `archive-import.test.js` and `personal-archive-export.test.js`)
 
 ---
 
