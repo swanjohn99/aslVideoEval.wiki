@@ -463,6 +463,8 @@ Sources include `recorder-navigation.test.js`, `tests/media-functional/lifecycle
 2. Start Copy and Link separately. Repeat slow saves for student access, quiz questions, class/unit/lesson/assignment names, class tags, submission settings and Teaching Library rename. Try both Close controls where present, Cancel, Escape and the parent’s Back action where offered. Try changing a quiz field during save.
 3. Interrupt each write and retry. Reopen another item before a delayed read returns. Verify the original target and final state after refresh. The automated dialogs use delayed persistence callbacks. Confirm server state separately in the integrated workspace.
 
+The quiz check mounts the inline Studio form. The rename check routes dialog cancellation through the Teaching Library close handler. Both explicitly focus the form after the save disables its fields and check that the form handles Escape. During hands-on review, also press Escape without moving focus after Save to check the natural keyboard path.
+
 Pass when reads dismiss immediately, writes cannot be duplicated or silently discarded, and failure restores usable controls with the draft intact. Waiting during a write protects its target and avoids implying that dismissal cancels an accepted change. Fail on conflicting controls, silent waits, stale updates or lost focus. Sources are `picker-refresh-550.test.js` and `dialog-retry.test.js`.
 
 **Controller companion for Library transfers**
