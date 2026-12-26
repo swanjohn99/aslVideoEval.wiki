@@ -461,11 +461,13 @@ Sources include `recorder-navigation.test.js`, `tests/media-functional/lifecycle
 
 1. In Classes choose Add class from Library. While revisions are delayed, search the cached entries. Close, reopen and press Escape. Reopen again and enter a different search before releasing the response. Check focus on the launcher after dismissal.
 2. Start Copy and Link separately. Repeat slow saves for student access, quiz questions, class/unit/lesson/assignment names, class tags, submission settings and Teaching Library rename. Try both Close controls where present, Cancel, Escape and the parent’s Back action where offered. Try changing a quiz field during save.
-3. Interrupt each write and retry. Reopen another item before a delayed read returns. Verify the original target and final state after refresh. The automated dialogs use delayed persistence callbacks. Confirm server state separately in the integrated workspace.
+3. Interrupt each write and retry. Reopen another item before a delayed read returns. Verify the original target and final state after refresh. The component tests use delayed persistence callbacks. Confirm server state separately in the integrated workspace.
+4. Enroll a synthetic student while the teacher’s Classes page is open. Open Student Access from the student count, wait for the new member, then use header Close. Verify focus returns to the refreshed count on that class. Repeat with footer Close and Escape.
+5. Navigate from Lesson Library to Classes in the same tab. Open account submission settings and enter 09:27. Use browser Back, choose Stay, then press Escape and decline discard. Check for one discard prompt and the original edit. Hold the settings PUT, save, and try Back again. Stay, fail the request with a 503 and retry once. Back should now reach the Library without a warning. Reopen settings and check for 09:27. Choosing Leave can discard a draft and cannot undo a write already sent.
 
 The quiz check mounts the inline Studio form. The rename check routes dialog cancellation through the Teaching Library close handler. Both explicitly focus the form after the save disables its fields and check that the form handles Escape. During hands-on review, also press Escape without moving focus after Save to check the natural keyboard path.
 
-Pass when reads dismiss immediately, writes cannot be duplicated or silently discarded, and failure restores usable controls with the draft intact. Waiting during a write protects its target and avoids implying that dismissal cancels an accepted change. Fail on conflicting controls, silent waits, stale updates or lost focus. Sources are `picker-refresh-550.test.js` and `dialog-retry.test.js`.
+Pass when reads dismiss immediately, writes cannot be duplicated or silently discarded, and failure restores usable controls with the draft intact. Waiting during a write protects its target and avoids implying that dismissal cancels an accepted change. Fail on conflicting controls, silent waits, stale updates or lost focus. Sources are `picker-refresh-550.test.js`, `dialog-retry.test.js` and `dialog-navigation-550.test.js`.
 
 **Controller companion for Library transfers**
 
@@ -473,12 +475,14 @@ Run `node --test tests/functional-domain/library-classes-ui-coverage.test.js` to
 
 **Evidence from 2026-12-26**
 
-Codex inspected these synthetic Chromium frames on macOS at `2152699c`. The observations cover the pictured transitions. Extended hands-on review remains pending.
+Codex inspected these synthetic Chromium frames on macOS at `2152699c`. The observations cover the pictured transitions. See the [follow-up verification register](https://github.com/swanjohn99/aslVideoEval/blob/prototype/docs/functional-coverage-matrix.md#studio-viewers-recovery-and-dismissal-547550) for later walkthroughs.
 
 - V547 shows the [read-only player at 30 seconds](https://github.com/swanjohn99/aslVideoEval/wiki/images/studio-2152699c/viewer.png).
 - F548 shows [5.2 seconds during synchronization](https://github.com/swanjohn99/aslVideoEval/wiki/images/studio-2152699c/feedback.png), [5.6 seconds after Close](https://github.com/swanjohn99/aslVideoEval/wiki/images/studio-2152699c/closed.png) and [the original note with the alternate clip](https://github.com/swanjohn99/aslVideoEval/wiki/images/studio-2152699c/recovered.png).
 - R549 shows a [retained recorder preview after local save failure](https://github.com/swanjohn99/aslVideoEval/wiki/images/studio-2152699c/retry.png).
 - D550 shows [Close during refresh](https://github.com/swanjohn99/aslVideoEval/wiki/images/studio-2152699c/picker.png) and [focus back on the launcher](https://github.com/swanjohn99/aslVideoEval/wiki/images/studio-2152699c/returned.png).
+
+D550 passed the [focus and browser Back retest](https://github.com/swanjohn99/aslVideoEval/commit/18c7189c) on Chromium for macOS. The first dismissal restored focus. The deadline survived the failed save and persisted after one retry.
 
 #### Independent Library copies (#491)
 
