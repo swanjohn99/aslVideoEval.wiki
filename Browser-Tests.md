@@ -1061,6 +1061,27 @@ Each run uploads a 7-day artifact containing:
 - `index.md` summarizing capture results and review intervals.
 - `browser-suites.log` when `run_all_browser_suites` is checked.
 
+### Local Manual Visual-Verification Walkthroughs
+
+In addition to the hosted GitHub Actions journeys above, standalone automated-execution / visual-verification walkthroughs can be run locally through `scripts/browser-test-runner.mjs` with `--head`, `--slow-mo`, and `--verbose` (for example, exploratory walkthroughs added on `prototype` before `.github/workflows/manual-video-review.yml` is updated on `main`).
+
+#### Unit Library Local-First Import/Export & Duplicate Preview (`#621`)
+
+- **Script:** `tests/classes-data/manual/unit-library-import-visual-review.mjs` (added on `prototype`; planned to be registered as the `library-import` journey in `manual-video-review.yml` during `main` integration).
+- **Command:**
+
+```sh
+node scripts/browser-test-runner.mjs --script tests/classes-data/manual/unit-library-import-visual-review.mjs --head --slow-mo 500 --verbose
+```
+
+- **Verbose reviewer output:** Passing `--verbose` (or `BROWSER_VERBOSE=1`) prints `WHAT IS HAPPENING`, `WHAT TO LOOK FOR`, and `PASS CRITERIA` before each step so an unfamiliar reviewer can verify every checkpoint visually:
+  1. **Seed Unit Library:** Creates `"Unit 1 Fingerspelling"` with lesson `"Alphabet Demo"` and a synthetic MP4 video.
+  2. **Export `.zip`:** Exports the Unit Library and confirms `Exported 1 entries, 1 videos, and 0 attachments.` in the status bar.
+  3. **Identical re-import (default skip):** Re-imports the same `.zip` and pauses on the preview dialog (`0 new, 1 identical, 0 matching title with different content`, **Skip identical entries (recommended)** checked by default); confirms `Skipped 1 identical unit` and that only 1 card remains.
+  4. **Offline independent copy (unchecked):** Switches the browser offline, unchecks **Skip identical entries (recommended)**, imports, and confirms a 2nd independent card appears immediately with `Saved locally; sync pending.` (no server round trip).
+  5. **Immediate offline local playback:** Opens the newly imported unit's lesson in Studio while still offline and plays the locally staged video smoothly from IndexedDB.
+  6. **Reconnect & background sync:** Reconnects network and confirms `Saved locally; sync pending.` clears once background upload and server commit complete.
+
 ---
 
 ## Test Coverage Interpretation
