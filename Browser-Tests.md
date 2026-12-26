@@ -465,6 +465,10 @@ Sources include `recorder-navigation.test.js`, `tests/media-functional/lifecycle
 
 Pass when reads dismiss immediately, writes cannot be duplicated or silently discarded, and failure restores usable controls with the draft intact. Waiting during a write protects its target and avoids implying that dismissal cancels an accepted change. Fail on conflicting controls, silent waits, stale updates or lost focus. Sources are `picker-refresh-550.test.js` and `dialog-retry.test.js`.
 
+**Controller companion for Library transfers**
+
+Run `node --test tests/functional-domain/library-classes-ui-coverage.test.js` to exercise the Library controller, including its import and read-only paths. Its transfer double returns an opaque preflight token so the controller can load. Archive validation itself requires the separate ZIP tests. The [mock repair](https://github.com/swanjohn99/aslVideoEval/commit/c1b57096) preserved every existing assertion.
+
 **Evidence from 2026-12-26**
 
 Codex inspected these synthetic Chromium frames on macOS at `2152699c`. The observations cover the pictured transitions. Extended hands-on review remains pending.
